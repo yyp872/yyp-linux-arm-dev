@@ -1,0 +1,8 @@
+{
+    "iis.configDir": "",
+    "cmake.configureOnOpen": false,
+    "cmake.generator": "Ninja",
+    "files.associations": {
+        "iostream": "cpp"
+    }
+}

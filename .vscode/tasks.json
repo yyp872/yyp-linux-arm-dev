@@ -1,0 +1,85 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "configure: linux-native",
+      "type": "shell",
+      "command": "cmake",
+      "args": [
+        "-S",
+        ".",
+        "-B",
+        "build/linux-native",
+        "-G",
+        "Ninja"
+      ],
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "build: linux-native",
+      "type": "shell",
+      "command": "cmake",
+      "args": [
+        "--build",
+        "build/linux-native"
+      ],
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "configure: arm64",
+      "type": "shell",
+      "command": "cmake",
+      "args": [
+        "-S",
+        ".",
+        "-B",
+        "build/arm64",
+        "-G",
+        "Ninja",
+        "-DCMAKE_TOOLCHAIN_FILE=cmake/toolchains/aarch64-linux-gnu.cmake"
+      ],
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "build: arm64",
+      "type": "shell",
+      "command": "cmake",
+      "args": [
+        "--build",
+        "build/arm64"
+      ],
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "configure: arm32",
+      "type": "shell",
+      "command": "cmake",
+      "args": [
+        "-S",
+        ".",
+        "-B",
+        "build/arm32",
+        "-G",
+        "Ninja",
+        "-DCMAKE_TOOLCHAIN_FILE=cmake/toolchains/arm-linux-gnueabihf.cmake"
+      ],
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "build: arm32",
+      "type": "shell",
+      "command": "cmake",
+      "args": [
+        "--build",
+        "build/arm32"
+      ],
+      "group": "build",
+      "problemMatcher": []
+    }
+  ]
+}

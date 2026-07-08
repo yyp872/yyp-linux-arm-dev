@@ -1,0 +1,27 @@
+{
+  "name": "yyp-linux-arm-dev",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
+  "remoteUser": "vscode",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.cpptools",
+        "ms-vscode.cmake-tools",
+        "ms-python.python",
+        "ms-python.vscode-python-envs"
+      ],
+      "settings": {
+        "cmake.generator": "Ninja",
+        "cmake.configureOnOpen": false,
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  },
+  "postCreateCommand": "cmake --version && gcc --version && aarch64-linux-gnu-gcc --version && arm-linux-gnueabihf-gcc --version && python3 --version",
+  "mounts": [
+    "source=${localWorkspaceFolder}/.cache,target=/workspaces/.cache,type=bind"
+  ]
+}
